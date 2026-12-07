@@ -1,0 +1,15 @@
+namespace Osysharp.EmailTemplates;
+
+/// A heading and the words under it — a new part of the mail.
+[Block("Heading and words", Hint = "A heading with a paragraph under it.")]
+[Email]
+public component EmailHeadline([Label("Heading"), MaxLength(80), Sample("Brewed for the season")] string heading,
+                               [Label("Words")] Markdown words = "") {
+  render {
+    Stack(gap: 2) {
+      Text(heading, placeholders: true, fontSize: FontSize.Heading, fontWeight: FontWeight.Bold, fontFamily: Font.Display,
+           color: Colors.OnBg, lineHeight: 1.25);
+      if (words != "") { Markdown(words, placeholders: true, fontSize: FontSize.Body, color: Colors.OnBg, lineHeight: 1.6); }
+    }
+  }
+}

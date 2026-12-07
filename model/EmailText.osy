@@ -1,0 +1,9 @@
+namespace Osysharp.EmailTemplates;
+
+/// A paragraph. A line break in the text is kept.
+[Email]
+public component EmailText(string text) {
+  render {
+    Text(text, fontSize: FontSize.Subhead, color: Colors.OnBg, lineHeight: 1.6);
+  }
+}

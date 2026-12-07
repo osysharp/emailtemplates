@@ -1,0 +1,9 @@
+namespace Osysharp.EmailTemplates;
+
+/// A receipt's lines — put `EmailRow`s and an `EmailTotal` inside.
+[Email]
+public component EmailTable() {
+  render {
+    Stack(gap: 2, borderTW: 1, border: Colors.Border, pt: 3) { Slot; }
+  }
+}

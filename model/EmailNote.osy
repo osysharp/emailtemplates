@@ -1,0 +1,9 @@
+namespace Osysharp.EmailTemplates;
+
+/// A quieter paragraph — small print, a note under a table, "sent because you asked to be told".
+[Email]
+public component EmailNote(string text) {
+  render {
+    Text(text, fontSize: FontSize.Label, color: Colors.TextMuted, lineHeight: 1.5);
+  }
+}

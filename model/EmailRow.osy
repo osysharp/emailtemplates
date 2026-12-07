@@ -1,0 +1,15 @@
+namespace Osysharp.EmailTemplates;
+
+/// One line of a receipt: what it is (with a detail under it, such as a size) and what it costs.
+[Email]
+public component EmailRow(string label, string value, string? detail = null) {
+  render {
+    Row(justify: Justify.Between, gap: 4) {
+      Stack(gap: 0) {
+        Text(label, fontSize: FontSize.Body, color: Colors.OnBg);
+        if (detail != null) { Text(detail, fontSize: FontSize.Caption, color: Colors.TextMuted); }
+      }
+      Text(value, fontSize: FontSize.Body, color: Colors.OnBg);
+    }
+  }
+}

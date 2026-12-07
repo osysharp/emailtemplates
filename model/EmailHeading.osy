@@ -1,0 +1,10 @@
+namespace Osysharp.EmailTemplates;
+
+/// The mail's headline — what it is about, in the theme's display face.
+[Email]
+public component EmailHeading(string text) {
+  render {
+    Text(text, fontSize: FontSize.Title, fontWeight: FontWeight.Bold, fontFamily: Font.Display, color: Colors.OnBg,
+         lineHeight: 1.25);
+  }
+}

@@ -1,0 +1,9 @@
+namespace Osysharp.EmailTemplates;
+
+/// A rule between two parts of a mail.
+[Email]
+public component EmailDivider() {
+  render {
+    Divider(color: Colors.Border, py: 2);
+  }
+}

@@ -1,0 +1,14 @@
+namespace Osysharp.EmailTemplates;
+
+/// The line a receipt ends on — the total, in bold, under a rule.
+[Email]
+public component EmailTotal(string label, string value) {
+  render {
+    Box(borderTW: 1, border: Colors.Border, pt: 3) {
+      Row(justify: Justify.Between, gap: 4) {
+        Text(label, fontSize: FontSize.Subhead, fontWeight: FontWeight.Bold, color: Colors.OnBg);
+        Text(value, fontSize: FontSize.Subhead, fontWeight: FontWeight.Bold, color: Colors.OnBg);
+      }
+    }
+  }
+}

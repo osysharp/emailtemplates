@@ -1,0 +1,12 @@
+namespace Osysharp.EmailTemplates;
+
+/// A code the reader types or reads out — a gift code, a return code — large, spaced and easy to copy.
+[Email]
+public component EmailCode(string code) {
+  render {
+    Box(bg: Colors.Muted, rounded: Radius.Md, py: 4, px: 4, textAlign: TextAlign.Center) {
+      Text(code, fontSize: FontSize.Title, fontWeight: FontWeight.Bold, fontFamily: Font.Mono, letterSpacing: 3,
+           color: Colors.OnBg, textAlign: TextAlign.Center);
+    }
+  }
+}

@@ -1,0 +1,177 @@
+# restructure.plan — Osysharp.EmailTemplates
+# Written by `osy restructure --plan`. It changes no source: review it in a diff, then choose
+#   a home: add `pin <Name> -> <Type>` under "pins";
+#   a name: edit the third column of its line in the rename list;
+#   a class or an actor stays a type where it is: add `keep <Name>` under "pins";
+#   a narrower member: add `private <Name>` or `internal <Name>` under "pins" (the tool never narrows by itself).
+# Run `osy restructure --plan` again: it keeps your lines and checks each one.
+# `osy restructure --apply` moves exactly the rows below, and refuses a plan the code no longer gives.
+#
+# folder: the whole package
+# 17 declarations: 0 given a home (0 as instance members, 0 beside their type), 0 tied, 0 with no home, 17 stay.
+# names: 0 renamed, 0 need a name, 0 keep theirs.
+
+## dependents — 50 projects use the package: read for what they name, rewritten by --apply, checked and tested with it
+../../Apps/docket                             app
+../../Apps/harbour                            app
+../../Docs/OsySharp/design/admin-ui/sketches  app
+../../admin                                   app
+../../demo/auth-demo                          app
+../../demo/policy-sign-in                     app
+../../demo/release-canary                     app
+../../demo/settings-area                      app
+../../demo/wf-signup-invite                   app
+../class-bookings/tests                       app
+../guardianship/tests                         app
+../incident-reports-guardianship/tests        app
+../incident-reports/tests                     app
+../invitations                                package
+../invitations/tests                          app
+../mailinglists                               package
+../mailinglists/tests                         app
+../memberships/tests                          app
+../notifications                              package
+../notifications/tests                        app
+../offer-sales-memberships/tests              app
+../offer-sales-prepaid-credits/tests          app
+../offer-sales/tests                          app
+../page-builder/tests                         app
+../prepaid-credits/tests                      app
+../privacy-class-bookings/tests               app
+../privacy-guardianship/tests                 app
+../privacy-incident-reports/tests             app
+../privacy-knowledge-base/tests               app
+../privacy-memberships/tests                  app
+../privacy-notifications/tests                app
+../privacy-offer-sales/tests                  app
+../privacy-prepaid-credits/tests              app
+../privacy-qualifications/tests               app
+../privacy-satisfaction-surveys/tests         app
+../privacy-shift-scheduling/tests             app
+../privacy-user-accounts/tests                app
+../qualifications/tests                       app
+../satisfaction-surveys                       package
+../satisfaction-surveys/tests                 app
+../shift-scheduling-qualifications/tests      app
+../shift-scheduling/tests                     app
+../shop                                       package
+../shop/tests                                 app
+../subscriptions                              package
+../subscriptions/tests                        app
+../user-accounts                              package
+../user-accounts/tests                        app
+../user-management/tests                      app
+../work-queues-notifications/tests            app
+
+## docs — 15 pages read, 76 osy samples: rewritten by --apply through the same map; a part of a sample that does not parse is left as it is
+../../Docs/reference/security/accounts-kit.md
+../../Docs/reference/security/except-via.md
+../../Docs/reference/security/guardianship-kit.md
+../../Docs/reference/security/invitations-kit.md
+../../Docs/reference/security/passkeys.md
+../../Docs/reference/security/people-kit.md
+../../Docs/reference/security/provider-icon.md
+../../Docs/reference/security/roles-held-in.md
+../../Docs/reference/ui/email-templates-kit.md
+../../Docs/reference/ui/feedback-kit.md
+../../Docs/reference/ui/mailing-lists-kit.md
+../../Docs/reference/ui/notifications-kit.md
+../../Docs/reference/ui/notifications-web-push.md
+../../Docs/reference/workflow/inbox-notifications-kit.md
+README.md
+# left untouched, does not parse as Osy#: ../../Docs/reference/security/accounts-kit.md:67
+# left untouched, does not parse as Osy#: ../../Docs/reference/security/accounts-kit.md:72
+# left untouched, does not parse as Osy#: ../../Docs/reference/security/accounts-kit.md:264
+# left untouched, does not parse as Osy#: ../../Docs/reference/security/accounts-kit.md:382
+# left untouched, does not parse as Osy#: ../../Docs/reference/security/accounts-kit.md:413
+# left untouched, does not parse as Osy#: ../../Docs/reference/security/accounts-kit.md:464
+# left untouched, does not parse as Osy#: ../../Docs/reference/security/accounts-kit.md:525
+# left untouched, does not parse as Osy#: ../../Docs/reference/security/accounts-kit.md:542
+# left untouched, does not parse as Osy#: ../../Docs/reference/security/except-via.md:40
+# left untouched, does not parse as Osy#: ../../Docs/reference/security/except-via.md:184
+# left untouched, does not parse as Osy#: ../../Docs/reference/security/except-via.md:288
+# left untouched, does not parse as Osy#: ../../Docs/reference/security/guardianship-kit.md:41
+# left untouched, does not parse as Osy#: ../../Docs/reference/security/guardianship-kit.md:50
+# left untouched, does not parse as Osy#: ../../Docs/reference/security/invitations-kit.md:35
+# left untouched, does not parse as Osy#: ../../Docs/reference/security/invitations-kit.md:56
+# left untouched, does not parse as Osy#: ../../Docs/reference/security/passkeys.md:32
+# left untouched, does not parse as Osy#: ../../Docs/reference/security/people-kit.md:49
+# left untouched, does not parse as Osy#: ../../Docs/reference/security/people-kit.md:261
+# left untouched, does not parse as Osy#: ../../Docs/reference/security/people-kit.md:293
+# left untouched, does not parse as Osy#: ../../Docs/reference/security/people-kit.md:408
+# left untouched, does not parse as Osy#: ../../Docs/reference/security/provider-icon.md:77
+# left untouched, does not parse as Osy#: ../../Docs/reference/security/roles-held-in.md:102
+# left untouched, does not parse as Osy#: ../../Docs/reference/ui/email-templates-kit.md:30
+# left untouched, does not parse as Osy#: ../../Docs/reference/ui/email-templates-kit.md:36
+# left untouched, does not parse as Osy#: ../../Docs/reference/ui/email-templates-kit.md:49
+# left untouched, does not parse as Osy#: ../../Docs/reference/ui/feedback-kit.md:45
+# left untouched, does not parse as Osy#: ../../Docs/reference/ui/feedback-kit.md:48
+# left untouched, does not parse as Osy#: ../../Docs/reference/ui/feedback-kit.md:53
+# left untouched, does not parse as Osy#: ../../Docs/reference/ui/feedback-kit.md:55
+# left untouched, does not parse as Osy#: ../../Docs/reference/ui/feedback-kit.md:63
+# left untouched, does not parse as Osy#: ../../Docs/reference/ui/feedback-kit.md:66
+# left untouched, does not parse as Osy#: ../../Docs/reference/ui/mailing-lists-kit.md:32
+# left untouched, does not parse as Osy#: ../../Docs/reference/ui/mailing-lists-kit.md:44
+# left untouched, does not parse as Osy#: ../../Docs/reference/ui/mailing-lists-kit.md:53
+# left untouched, does not parse as Osy#: ../../Docs/reference/ui/notifications-kit.md:46
+# left untouched, does not parse as Osy#: ../../Docs/reference/ui/notifications-kit.md:49
+# left untouched, does not parse as Osy#: ../../Docs/reference/ui/notifications-kit.md:61
+# left untouched, does not parse as Osy#: ../../Docs/reference/ui/notifications-kit.md:67
+# left untouched, does not parse as Osy#: ../../Docs/reference/ui/notifications-web-push.md:31
+# left untouched, does not parse as Osy#: ../../Docs/reference/ui/notifications-web-push.md:65
+# left untouched, does not parse as Osy#: ../../Docs/reference/ui/notifications-web-push.md:71
+# left untouched, does not parse as Osy#: ../../Docs/reference/workflow/inbox-notifications-kit.md:39
+
+## homes — name, kind, home, as; why; how many references name it
+
+## files — each goes to a file of its own, named after it, beside the one it leaves (the layout: a file is about one thing)
+EmailWords              component -> model/EmailWords.osy    # from model/Blocks.osy
+EmailHeadline           component -> model/EmailHeadline.osy # from model/Blocks.osy
+EmailPicture            component -> model/EmailPicture.osy  # from model/Blocks.osy
+EmailAction             component -> model/EmailAction.osy   # from model/Blocks.osy
+EmailQuote              component -> model/EmailQuote.osy    # from model/Blocks.osy
+EmailSmallPrint         component -> model/EmailSmallPrint.osy # from model/Blocks.osy
+EmailLayout             component -> model/EmailLayout.osy   # from model/Parts.osy
+EmailHeading            component -> model/EmailHeading.osy  # from model/Parts.osy
+EmailText               component -> model/EmailText.osy     # from model/Parts.osy
+EmailNote               component -> model/EmailNote.osy     # from model/Parts.osy
+EmailButton             component -> model/EmailButton.osy   # from model/Parts.osy
+EmailImage              component -> model/EmailImage.osy    # from model/Parts.osy
+EmailCode               component -> model/EmailCode.osy     # from model/Parts.osy
+EmailDivider            component -> model/EmailDivider.osy  # from model/Parts.osy
+EmailTable              component -> model/EmailTable.osy    # from model/Parts.osy
+EmailRow                component -> model/EmailRow.osy      # from model/Parts.osy
+EmailTotal              component -> model/EmailTotal.osy    # from model/Parts.osy
+
+## stays
+EmailAction             component # a type of its own
+EmailButton             component # a type of its own
+EmailCode               component # a type of its own
+EmailDivider            component # a type of its own
+EmailHeading            component # a type of its own
+EmailHeadline           component # a type of its own
+EmailImage              component # a type of its own
+EmailLayout             component # a type of its own
+EmailNote               component # a type of its own
+EmailPicture            component # a type of its own
+EmailQuote              component # a type of its own
+EmailRow                component # a type of its own
+EmailSmallPrint         component # a type of its own
+EmailTable              component # a type of its own
+EmailText               component # a type of its own
+EmailTotal              component # a type of its own
+EmailWords              component # a type of its own
+
+## ties — nothing is guessed: each stays where it is until you pin it
+
+## no home — nothing ties it to one of the folder's types; it stays
+
+## could be instance — its first parameter is its home, but it is published by name, a saga undo calls it, it has overloads, a caller passes null or it is [JudgedFor] a parameter, so it stays static
+
+## could be private — every reference is inside its home; the tool never narrows, a reviewer may (`private <Name>` under "pins")
+
+## internal components — public, and drawn only by the package's own components: --apply writes `internal component` (a public component is the package's surface; draw it from an app, or name it in the package's docs, to keep it public)
+
+## pins
+
+## rename list — old name, the tool's proposal, the name it gets. Edit the third column to choose another.

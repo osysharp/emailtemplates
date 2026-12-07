@@ -1,0 +1,12 @@
+namespace Osysharp.EmailTemplates;
+
+/// A picture — a product, a map, a code to scan. By its ADDRESS by default (a path is sent as the app's own absolute
+/// address), which keeps a mail small: right for photographs. With `inline: true` a file the app STORES travels inside
+/// the mail instead and shows even where a client blocks remote pictures: right for a small, generated picture the
+/// reader needs, such as a QR code to show at a counter.
+[Email]
+public component EmailImage(string src, string alt, int width = 552, bool inline = false) {
+  render {
+    Image(src, alt: alt, w: width, rounded: Radius.Md, inline: inline);
+  }
+}

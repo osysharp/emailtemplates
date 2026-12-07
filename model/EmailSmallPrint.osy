@@ -1,0 +1,10 @@
+namespace Osysharp.EmailTemplates;
+
+/// Small print at the foot of the mail — opening hours, a note about delivery.
+[Block("Small print", Hint = "A quiet line at the foot of the mail.")]
+[Email]
+public component EmailSmallPrint([Label("Words"), Sample("We roast on Tuesdays and send on Wednesdays.")] Markdown words) {
+  render {
+    Markdown(words, placeholders: true, fontSize: FontSize.Label, color: Colors.TextMuted, lineHeight: 1.5);
+  }
+}

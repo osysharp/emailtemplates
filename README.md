@@ -118,7 +118,7 @@ The reference: `osy docs ui-email` (the `[Email]` render target) and `osy docs u
 
 ## Source
 
-`model/Parts.osy` (the parts) and `model/Blocks.osy` (the mail blocks) — two files of Osy#.
+`model/`, one file per component: the parts (`EmailLayout.osy`, `EmailHeading.osy`, `EmailText.osy`, `EmailButton.osy`, `EmailRow.osy`, …) and the mail blocks (`EmailWords.osy`, `EmailHeadline.osy`, `EmailPicture.osy`, `EmailAction.osy`, `EmailQuote.osy`, `EmailSmallPrint.osy`).
 
 ## Examples
 

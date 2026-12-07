@@ -1,0 +1,10 @@
+namespace Osysharp.EmailTemplates;
+
+/// The one thing the reader should do next — a button that is a link in every mail client, Outlook included.
+[Email]
+public component EmailButton(string label, string href) {
+  render {
+    Link(href, text: label, bg: Colors.Primary, color: Colors.OnPrimary, px: 6, py: 3, rounded: Radius.Md,
+         fontWeight: FontWeight.Semibold);
+  }
+}

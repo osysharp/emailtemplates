@@ -10,13 +10,14 @@
 //    It wears the app's theme: every colour, size and face below is a token (`Colors.Primary`), and the renderer
 //    writes the APP's value for it into the mail.
 package Osysharp.EmailTemplates {
-  version "0.2.0";
-  minPlatform "0.14.0";
+  version "0.3.0";
+  minPlatform "0.28.0";
   summary     "mail that looks designed — a layout with preview line, logo and footer, headings, text, buttons, pictures and receipt lines, in the app's own theme — and the mail blocks staff arrange in a mail's region.";
   model "model/*.osy";
+  layout "Osysharp.EmailTemplates" members;
   // The theme the parts name their colours and sizes in. An app's own theme overrides any of it.
   use Osysharp.Ui;
-  // ⚑ The mail BLOCKS (model/Blocks.osy) need no `use Osysharp.Blocks;` here: in an app that arranges (it uses
+  // ⚑ The mail BLOCKS (EmailWords, EmailHeadline, EmailPicture, EmailAction, EmailQuote, EmailSmallPrint) need no `use Osysharp.Blocks;` here: in an app that arranges (it uses
   //   Osysharp.Blocks, and puts a `Region` in a mail) they are what staff place; in one that does not, they are
   //   ordinary parts — a receipt needs no arrangement tables, and no sign-in for their preview rule.
   tests "tests";

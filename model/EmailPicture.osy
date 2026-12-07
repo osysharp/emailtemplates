@@ -1,0 +1,12 @@
+namespace Osysharp.EmailTemplates;
+
+/// A photograph across the mail — the season's picture, a new arrival.
+[Block("Picture", Hint = "A photograph across the mail — one of the shop's, or one you upload.")]
+[Email]
+public component EmailPicture([Label("Photograph")] Picture picture,
+                              [Label("What it shows"), Hint("Read aloud to a reader who cannot see it."), MaxLength(120),
+                               Sample("A photograph")] string alt = "") {
+  render {
+    Image(picture: picture, alt: alt, w: 552, rounded: Radius.Md);
+  }
+}

@@ -1,0 +1,17 @@
+namespace Osysharp.EmailTemplates;
+
+/// Something somebody said, set apart — a review, a line from the roaster.
+[Block("Quote", Hint = "Words somebody said, and who said them.")]
+[Email]
+public component EmailQuote([Label("What they said"), MaxLength(300), Sample("The best cup of the week, every week.")] string quote,
+                            [Label("Who said it"), MaxLength(80)] string who = "",
+                            [Label("Ground")] Color ground = Colors.Muted) {
+  render {
+    Box(bg: ground, rounded: Radius.Md, px: 5, py: 4) {
+      Stack(gap: 2) {
+        Text(quote, placeholders: true, fontSize: FontSize.Subhead, fontStyle: FontStyle.Italic, color: Colors.On(ground, Colors.OnBg), lineHeight: 1.5);
+        if (who != "") { Text("— " + who, fontSize: FontSize.Label, color: Colors.On(ground, Colors.TextMuted)); }
+      }
+    }
+  }
+}

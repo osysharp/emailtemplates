@@ -1,0 +1,35 @@
+namespace Osysharp.EmailTemplates;
+
+// The MAIL BLOCKS — the pieces staff arrange in a mail's region. Each is an `[Email]` part marked
+// `[Block]`: its parameters are the fields staff fill in at the desk, and their types choose the editor (words in the
+// Markdown editor, a picture, a page to link to, one of the theme's colours). A mail places them in a region, with the
+// arrangement the code writes as its default:
+//
+//     [Email]
+//     public component Welcome(Member member) {
+//       subject => $"Welcome, {member.Name}";
+//       placeholders { member.name => member.Name; }
+//       render {
+//         EmailLayout("The Rowing Club") {
+//           Region("welcome", allow: [EmailWords, EmailPicture, EmailQuote, EmailAction]) {
+//             EmailWords(words: "Welcome aboard, **{member.name}**.");
+//           }
+//         }
+//       }
+//     }
+//
+// ⚑ THE WORDS KEEP THE MAIL'S PLACEHOLDERS. Every block's words are written with `placeholders: true`, so `{member.name}`
+//   is filled from the mail the block is placed in — escaped, a value never becomes markup — and a word naming one the
+//   mail does not fill is refused when staff save it.
+//
+// ⚑ EVERY LOOK IS A TOKEN, as in the parts: a colour a block offers is one of the theme's, by the theme's own name.
+
+/// A paragraph in the mail's own voice — what the mail says first, in the reader's language.
+[Block("Words", Hint = "A paragraph — bold, italics and links. It may use the mail's {placeholders}.")]
+[Email]
+public component EmailWords([Label("Words"), Hint("Use the mail's placeholders, such as {customer.name}."),
+                             Sample("Thank you — your order is on its way to being packed.")] Markdown words) {
+  render {
+    Markdown(words, placeholders: true, fontSize: FontSize.Subhead, color: Colors.OnBg, lineHeight: 1.6);
+  }
+}
